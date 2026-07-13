@@ -1,0 +1,4 @@
+//Funçao pura para formatar o valor do gasto na moeda real
+export const formatarMoeda = (valor) => {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+};

@@ -1,0 +1,211 @@
+
+/* Cores e Variáveis */
+:root {
+    --primary-color: #2b5c8f;
+    --primary-hover: #1e4266;
+    --background-color: #f3f6f9;
+    --card-background: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+    --success-color: #38a169;
+    --accent-color: #e53e3e;
+    
+    /* Cores das Categorias */
+    --cat-alimentacao: #ecc94b;
+    --cat-transporte: #4299e1;
+    --cat-lazer: #9f7aea;
+    --cat-saude: #48bb78;
+    --cat-educacao: #ed64a6;
+}
+
+/* Reset e Configurações Gerais */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container Principal */
+main {
+    background-color: var(--card-background);
+    width: 100%;
+    max-width: 550px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Título */
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+/* Formulário de Cadastro */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+    background: #fafbfe;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+input, select, button {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(43, 92, 143, 0.15);
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Secção de Resumo por Categorias */
+.resumo {
+    background-color: #fafbfe;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+}
+
+.resumo p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.resumo p:last-of-type {
+    border-bottom: none;
+}
+
+.resumo span {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Cores de Destaque no Resumo de Categorias */
+#Alimentação { color: #d69e2e; }
+#Transporte { color: #3182ce; }
+#Lazer { color: #805ad5; }
+#Saúde { color: #38a169; }
+#Educação { color: #d53f8c; }
+
+/* Total em Destaque */
+h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+    border-top: 2px solid var(--border-color);
+    padding-top: 15px;
+}
+
+#total {
+    color: var(--success-color);
+    font-size: 22px;
+}
+
+/* Lista Dinâmica de Gastos */
+#lista-gastos {
+    list-style: none;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#lista-gastos::-webkit-scrollbar {
+    width: 6px;
+}
+
+#lista-gastos::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#lista-gastos::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 10px;
+}
+
+#lista-gastos li {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    animation: slideIn 0.2s ease-out;
+}
+
+#lista-gastos li span {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+#lista-gastos li strong {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Animação de Entrada para Novos Gastos */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
